@@ -14,11 +14,19 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Hidden file picker (triggers OS photo access / selection on mobile) -->
+    <!-- Hidden file pickers -->
     <input
       id="photoInput"
       type="file"
       accept="image/*"
+      multiple
+      hidden
+    />
+    <input
+      id="folderInput"
+      type="file"
+      accept="image/*"
+      webkitdirectory
       multiple
       hidden
     />
@@ -90,12 +98,21 @@
                 <path d="M12 5v14"></path>
                 <path d="M5 12h14"></path>
               </svg>
-              <span id="startPermissionLabel">Фотоларға рұқсат беріп бастау</span>
+              <span id="startPermissionLabel">Галереядан фотоларды таңдау</span>
             </button>
 
-            <button id="demoBtn" class="btn btn-secondary" type="button">
+            <button id="folderBtn" class="btn btn-secondary" type="button">
+              Папканы толық ашу (Android / PC)
+            </button>
+
+            <button id="demoBtn" class="btn btn-ghost" type="button">
               Демо фотолармен тексеру
             </button>
+          </div>
+
+          <div class="iphone-tip">
+            <strong>iPhone-да көп фотоны тез белгілеу:</strong>
+            <span>бір фотоны басып тұрып саусағыңызды басқа фотолардың үстімен сырғытыңыз — біртіндеп баспай-ақ бірден таңдауға болады.</span>
           </div>
         </div>
 
@@ -305,7 +322,7 @@
           Барлық фотоларды рет-ретімен көріп, оңға/солға сырғыту үшін телефоннан фотоларды таңдауға рұқсат беріңіз.
         </p>
         <p class="modal-hint">
-          Кеңес: ашылған терезеде <strong>«Барлығын таңдау»</strong> батырмасын бассаңыз, барлық фото рет-ретімен қосылады.
+          iPhone Safari браузері сайтқа <strong>«Разрешить полный доступ»</strong> терезесін ашуға рұқсат бермейді. Сондықтан ашылған галереяда саусақты фотолар үстімен сырғытып, бірнеше фотоны бірден белгілеңіз.
         </p>
         <div class="modal-actions">
           <button id="confirmPermissionBtn" class="btn btn-primary" type="button">
@@ -366,11 +383,11 @@
           iPhone (Safari) және Android (Chrome) қауіпсіздік ережелері бойынша кәдімгі сайт:
         </p>
         <ul class="info-list">
-          <li>Галереяға өзі автоматты кіріп, барлық фотоны рұқсатпен оқи алмайды (тек файл таңдау терезесі арқылы алады).</li>
+          <li><strong>«Разрешить полный доступ»</strong> сұрап, галереядағы барлық фотоны автоматты түрде бірден аша алмайды (Apple Safari қауіпсіздік шектеуі).</li>
           <li>Телефонның өз жадындағы түпнұсқа фотоны тікелей өшіре алмайды.</li>
         </ul>
         <p class="modal-hint">
-          Бұл сайттың кодтарын <strong>Capacitor</strong> немесе <strong>React Native (Expo)</strong> арқылы нағыз мобильді қосымшаға айналдырса, толық галерея рұқсаты да, телефоннан нақты өшіру де жұмыс істейді.
+          Нағыз <strong>«Разрешить полный доступ»</strong> пен телефоннан тікелей өшіру үшін осы сайтты <strong>iOS/Android қосымша (React Native / Expo немесе Capacitor)</strong> ретінде жинау керек.
         </p>
         <div class="modal-actions">
           <button class="btn btn-primary" type="button" data-close="infoModal">Түсінікті</button>

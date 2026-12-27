@@ -33,6 +33,7 @@
 
   const els = {
     photoInput: $('photoInput'),
+    folderInput: $('folderInput'),
 
     // Screens
     homeScreen: $('homeScreen'),
@@ -46,6 +47,7 @@
     continueCount: $('continueCount'),
     startPermissionBtn: $('startPermissionBtn'),
     startPermissionLabel: $('startPermissionLabel'),
+    folderBtn: $('folderBtn'),
     demoBtn: $('demoBtn'),
     heroTitle: $('heroTitle'),
     heroDesc: $('heroDesc'),
@@ -339,7 +341,7 @@
       els.continueBtn.classList.remove('hidden');
       els.continueCount.textContent = pending.length;
       els.startPermissionBtn.className = 'btn btn-secondary';
-      els.startPermissionLabel.textContent = 'Басқа фотолар қосу';
+      els.startPermissionLabel.textContent = 'Тағы фотолар қосу';
       els.heroTitle.textContent = `${pending.length} фото қалды`;
       els.heroDesc.textContent = 'Сұрыптауды жалғастырыңыз немесе корзинаға кіріп таңдалған фотоларды өшіріңіз.';
     } else if (active.length > 0) {
@@ -353,7 +355,7 @@
     } else {
       els.continueBtn.classList.add('hidden');
       els.startPermissionBtn.className = 'btn btn-primary';
-      els.startPermissionLabel.textContent = 'Фотоларға рұқсат беріп бастау';
+      els.startPermissionLabel.textContent = 'Галереядан фотоларды таңдау';
       els.heroTitle.textContent = 'Галереяны жылдам тазалаңыз';
       els.heroDesc.textContent = 'Фотолар рет-ретімен ашылады. Оңға сырғытсаңыз — корзинаға түседі, солға сырғытсаңыз — қалады.';
     }
@@ -739,16 +741,15 @@
   }
 
   // ==================== EVENT LISTENERS ====================
-  els.startPermissionBtn.addEventListener('click', () => openModal('permissionModal'));
+  // Detect iOS where webkitdirectory isn't supported for the Photos library
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isIOS && els.folderBtn) {
+    els.folderBtn.classList.add('hidden');
+  }
 
-  els.confirmPermissionBtn.addEventListener('click', () => {
-    closeModal('permissionModal');
-    els.photoInput.value = '';
-    els.photoInput.click();
-  });
-
-  els.photoInput.addEventListener('change', (e) => {
-    const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('image/'));
+  function handleSelectedFiles(fileList) {
+    const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
     if (!files.length) {
       showToast('Фото таңдалмады');
       return;
@@ -790,7 +791,27 @@
     } else {
       showToast('Бұл фотолар бұрыннан қосылған');
     }
+  }
+
+  // Open OS photo picker directly on 1 tap (Safari blocks custom full-library permission popups)
+  els.startPermissionBtn.addEventListener('click', () => {
+    els.photoInput.value = '';
+    els.photoInput.click();
   });
+
+  els.confirmPermissionBtn.addEventListener('click', () => {
+    closeModal('permissionModal');
+    els.photoInput.value = '';
+    els.photoInput.click();
+  });
+
+  els.folderBtn.addEventListener('click', () => {
+    els.folderInput.value = '';
+    els.folderInput.click();
+  });
+
+  els.photoInput.addEventListener('change', (e) => handleSelectedFiles(e.target.files));
+  els.folderInput.addEventListener('change', (e) => handleSelectedFiles(e.target.files));
 
   els.demoBtn.addEventListener('click', () => {
     revokeOldObjectUrls();

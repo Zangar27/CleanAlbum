@@ -253,6 +253,26 @@ body {
   gap: 10px;
 }
 
+.iphone-tip {
+  margin-top: 14px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: rgba(91, 124, 255, 0.09);
+  border: 1px solid rgba(91, 124, 255, 0.22);
+  color: #cdd8ff;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.iphone-tip strong {
+  color: #fff;
+  font-size: 12.5px;
+}
+
 /* Buttons */
 .btn {
   width: 100%;
